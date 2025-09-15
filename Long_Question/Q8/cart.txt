@@ -1,0 +1,102 @@
+<?php
+session_start();
+include "database.php";
+
+// Decrease quantity
+if (isset($_GET['decrease'])) {
+    $decId = $_GET['decrease'];
+    if ($_SESSION['cart'][$decId] > 1) {
+        $_SESSION['cart'][$decId]--;
+    } else {
+        unset($_SESSION['cart'][$decId]);
+    }
+    header("Location: cart.php");
+    exit();
+}
+
+// Increase quantity
+if (isset($_GET['increase'])) {
+    $incId = $_GET['increase'];
+    $_SESSION['cart'][$incId]++;
+    header("Location: cart.php");
+    exit();
+}
+
+// Clear Cart
+if (isset($_POST['clearCart'])) {
+    $_SESSION['cart'] = [];
+    header("Location: cart.php");
+    exit();
+}
+
+// Fetch products in cart
+$cartItems = [];
+if (!empty($_SESSION['cart'])) {
+    $arr =
+        $ids = implode(",", array_keys($_SESSION['cart']));
+    $sql = "SELECT * FROM product WHERE id IN ($ids)";
+    $cartItems = mysqli_query($conn, $sql);
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart</title>
+</head>
+
+<body>
+    <h2>Your Cart</h2>
+
+    <?php if (!empty($_SESSION['cart']) && mysqli_num_rows($cartItems) > 0) { ?>
+        <table border="1">
+            <thead>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+            </thead>
+            <tbody>
+                <?php 
+                $grandTotal = 0;
+                while ($row = mysqli_fetch_assoc($cartItems)) {
+                    $id = $row['id'];
+                    $qty = $_SESSION['cart'][$id];
+                    $total = $row['price'] * $qty;
+                    $grandTotal += $total;
+                ?>
+                    <tr>
+                        <td><?php echo $row['id'] ?></td>
+                        <td><?php echo $row['name'] ?></td>
+                        <td><?php echo $row['price'] ?></td>
+                        <td>
+                            <a href="cart.php?decrease=<?php echo $id ?>">➖</a>
+                            <?php echo $qty ?>
+                            <a href="cart.php?increase=<?php echo $id ?>">➕</a>
+                        </td>
+                        <td><?php echo $total ?></td>
+                    </tr>
+                <?php } ?>
+                <tr>
+                    <td colspan="4" align="right"><b>Grand Total:</b></td>
+                    <td colspan="2"><b><?php echo $grandTotal; ?></b></td>
+                </tr>
+            </tbody>
+        </table>
+    <?php } else { ?>
+        <p>Your cart is empty.</p>
+    <?php } ?>
+
+    <br>
+    <a href="index.php"><button type="button">Back to Products</button></a>
+    <br><br>
+    <form method="post">
+        <button type="submit" name="clearCart">Clear Cart</button>
+    </form>
+</body>
+
+</html>
