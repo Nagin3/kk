@@ -1,0 +1,10 @@
+CREATE DATABASE q2;
+
+USE q2;
+
+CREATE TABLE feedback (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    feedback TEXT NOT NULL
+);

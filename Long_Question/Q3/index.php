@@ -1,74 +1,29 @@
 <?php
+
 include 'database.php';
 
-// Insert Data
-if (isset($_POST['submit']) && !isset($_GET['update'])) {
-    $emp_id = $_POST['emp_id'];
+if (isset($_POST['submit'])) {
     $name = $_POST['name'];
-    $department = $_POST['department'];
-    $salary = $_POST['salary'];
+    $roll = $_POST['roll'];
+    $email = $_POST['email'];
+    $mobile = $_POST['mobile'];
 
-    $sql = "INSERT INTO emp (empid, name, department, salary) VALUES ('$emp_id', '$name', '$department', '$salary')";
+    $sql = "INSERT INTO user (name, email, rollnumber, monumber) VALUES ('$name', '$email', '$roll', '$mobile')";
     $result = mysqli_query($conn, $sql);
 
     if ($result) {
         echo "
         <script>
-            alert('Record inserted successfully');
-            window.location.href = 'index.php';
+            alert('Data inserted successfully');
+            window.location.href='index.php';
         </script>";
-        exit;
     }
 }
 
-// Fetch data for update
-if (isset($_GET['update'])) {
-    $id = $_GET['update'];
-    $sql = "SELECT * FROM emp WHERE id='$id'";
-    $result = mysqli_query($conn, $sql);
-    $row = mysqli_fetch_assoc($result);
-}
-
-// Update Data
-if (isset($_GET['update']) && isset($_POST['submit'])) {
-    $id = $_GET['update'];
-    $emp_id = $_POST['emp_id'];
-    $name = $_POST['name'];
-    $department = $_POST['department'];
-    $salary = $_POST['salary'];
-
-    $sql = "UPDATE emp SET empid='$emp_id', name='$name', department='$department', salary='$salary' WHERE id='$id'";
-    $result = mysqli_query($conn, $sql);
-
-    if ($result) {
-        echo "
-        <script>
-            alert('Record updated successfully');
-            window.location.href = 'index.php';
-        </script>";
-        exit;
-    }
-}
-
-// Delete Data
-if (isset($_GET['delete'])) {
-    $id = $_GET['delete'];
-    $sql = "DELETE FROM emp WHERE id=$id";
-    $result = mysqli_query($conn, $sql);
-
-    if ($result) {
-        echo "
-        <script>
-            alert('Record deleted successfully');
-            window.location.href = 'index.php';
-        </script>";
-        exit;
-    }
-}
-
-$sql = "SELECT * FROM emp";
+$sql = "SELECT * FROM user";
 $result = mysqli_query($conn, $sql);
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -76,58 +31,47 @@ $result = mysqli_query($conn, $sql);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Employee Form</title>
+    <title>User Info Form</title>
 </head>
 
 <body>
 
-    <h2>Employee Form</h2>
+    <h2>Enter Student Details</h2>
 
     <form method="POST" action="">
-        <label>ID:</label>
-        <input type="text" name="emp_id" value="<?php echo isset($_GET['update']) ? $row['empid'] : "" ?>" required><br><br>
-
         <label>Name:</label>
-        <input type="text" name="name" value="<?php echo isset($_GET['update']) ? $row['name'] : "" ?>" required><br><br>
+        <input type="text" name="name" required><br><br>
 
-        <label>Department:</label>
-        <input type="text" name="department" value="<?php echo isset($_GET['update']) ? $row['department'] : "" ?>"
-            required><br><br>
+        <label>Email:</label>
+        <input type="email" name="email" required><br><br>
 
-        <label>Salary:</label>
-        <input type="number" name="salary" value="<?php echo isset($_GET['update']) ? $row['salary'] : "" ?>" step="0.01"
-            required><br><br>
+        <label>Roll Number:</label>
+        <input type="text" name="roll" required><br><br>
 
-        <button type="submit" name="submit">Save</button>
+        <label>Mobile Number:</label>
+        <input type="text" name="mobile" required><br><br>
+
+        <button type="submit" name="submit">Submit</button>
     </form>
 
-    <h2 style="margin-top:50px;">Employee Records</h2>
-    <table border="1" cellpadding="8">
-        <tr>
-            <th>ID</th>
-            <th>Employee ID</th>
+    <table border="1" style="margin-top:40px;">
+        <thead>
             <th>Name</th>
-            <th>Department</th>
-            <th>Salary</th>
-            <th colspan="2">Action</th>
-        </tr>
-        <?php
-        if (mysqli_num_rows($result) > 0) {
-            while ($row = mysqli_fetch_assoc($result)) {
-                echo "<tr>
-                        <td>{$row['id']}</td>
-                        <td>{$row['empid']}</td>
-                        <td>{$row['name']}</td>
-                        <td>{$row['department']}</td>
-                        <td>{$row['salary']}</td>
-                        <td> <a href='?update={$row['id']}' /> Update </td>
-                        <td> <a href='?delete={$row['id']}' /> Delete </td>
-                      </tr>";
-            }
-        } else {
-            echo "<tr><td colspan='6'>No records found</td></tr>";
-        }
-        ?>
+            <th>Email</th>
+            <th>Roll Number</th>
+            <th>Mobile Number</th>
+        </thead>
+
+        <tbody>
+            <?php while ($row = mysqli_fetch_assoc($result)) { ?>
+                <tr>
+                    <td><?php echo $row['name'] ?></td>
+                    <td><?php echo $row['email'] ?></td>
+                    <td><?php echo $row['rollnumber'] ?></td>
+                    <td><?php echo $row['monumber'] ?></td>
+                </tr>
+            <?php } ?>
+        </tbody>
     </table>
 
 </body>

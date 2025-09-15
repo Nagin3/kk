@@ -1,0 +1,107 @@
+Short Questions 
+
+1. Write a PHP script to reverse a string without using built-in functions. Use an HTML form 
+to get the string. 
+
+2. Write a PHP program that accepts an array of numbers and prints the even and odd 
+numbers separately. Use text input which accepts all numbers comma-separated. 
+
+3. Write a PHP program to take a number as text input using an HTML form and print its 
+multiplication table using a loop. 
+
+4. Write a PHP program to find the factorial of a number using loops. Use an HTML form to 
+get the input number. 
+
+5. Write a PHP program to find the largest of three numbers using branching statements. 
+Use an HTML form to get 3 numbers. 
+
+6. Write a PHP script to count vowels and consonants in a given string. Accept the string 
+using an HTML form. 
+
+7. Create a PHP program to store a username in a cookie and display it on the next page. 
+Provide a link to delete the cookie on click. 
+
+8. Write a PHP program that accepts a number and prints Fibonacci series up to that 
+number. 
+
+9. Write a PHP program that accepts an array of numbers and prints the even and odd 
+numbers separately. 
+
+
+
+
+
+
+
+Long Questions 
+
+1. Create a PHP form for student creation (name, roll number, email, mobile). Store 
+submitted data into a MySQL table and display the list of registered students with all their 
+details. 
+Note: Server-side form field validation must be implemented. 
+
+
+2. Create a “Contact Us” form with name, email, subject, and message. Save the data in 
+MySQL and display all messages in a page. 
+
+
+3. Create a CRUD app for “Employees” (ID, Name, Department, Salary) with form handling 
+and MySQL storage. 
+Note: Please add form validation. 
+
+
+4. Design a login form using sessions. If login is successful, show a dashboard; otherwise, 
+redirect to the login page with an error. 
+○ If user directly tries to access the dashboard without login, redirect them to the 
+login page with the message: “Please login to access dashboard”. 
+○ Show a logout link on the dashboard page and write a code for logout. After 
+logout, redirect to login. 
+Note: Use fixed user credentials instead of database. 
+○ Username: admin 
+○ Password: Admin@123 
+
+
+
+5. Create an app for creating “Employees” (ID, Name, Department, Salary) with form 
+handling and a page where we show all employee details from MySQL storage 
+Note: Please add validation for each form field accordingly. 
+
+
+6. Develop a student feedback form with fields (name, email, feedback). Save data to a 
+database and display all feedback entries on another page. 
+
+
+7. Session-based Visitor Counter 
+○ Create a PHP program (counter.php) that starts a session. 
+○ Store the username in a session variable by asking the user to enter their name 
+in a form (login.php, no password). After submission, redirect to 
+counter.php. 
+○ On counter.php, display a welcome message and count how many times the 
+user has visited the page in this session. Increase the counter on every refresh. 
+○ Provide two buttons: 
+■ Reset Counter → sets the counter back to 0. 
+■ Logout → clears the session and redirects back to login.php. 
+
+
+
+8. Shopping Cart with Session 
+○ Create a database table named products with fields: 
+■ id (INT, Primary Key, Auto Increment) 
+■ name (VARCHAR, product name) 
+■ price (DECIMAL, product price) 
+○ Insert 4–5 sample products directly into the table using phpMyAdmin. Example: 
+Pen–10, Notebook–50, Bag–300, Bottle–100. 
+○ Write a PHP program to: 
+■ Fetch and display all products from the database with an “Add to Cart” 
+link/button. 
+■ Add selected products into a PHP session array named cart. 
+■ Show a “View Cart” button at the bottom. 
+○ On cart.php: 
+■ Display all products stored in the session cart with their names, prices, 
+and total amount. 
+
+
+
+9. Develop a product management system with Create and Show features (Product ID, 
+Name, Price, Quantity). 
+Note: Validate each form field properly.
