@@ -1,0 +1,155 @@
+your_question---------------------------------------------
+
+
+
+heyy gpt 
+mene jo tumhe upar question diyahai php ka uske liye mene niche jis structure me code likha hai uss tarah se simple code generate kar
+ke do. aur code ke niche yah bhi batao ki kis name ka db banana hai  table ka name kya rakhna hai and usme kitne columns kis name se add karne hai 
+
+
+
+database.php
+
+<?php
+
+$username = "root";
+$password = "";
+$server = "localhost";
+$database = "tanvi";
+
+$conn = mysqli_connect($server, $username, $password, $database);
+
+if (!$conn) {
+    die("Error :" + mysqli_connect_error());
+}
+?>
+
+
+
+
+
+
+index.php
+<?php
+session_start();
+include "database.php";
+
+$sql = "SELECT * FROM product";
+$result = mysqli_query($conn, $sql);
+
+// Initialize cart if not exists
+if (!isset($_SESSION['cart'])) {
+    $_SESSION['cart'] = [];
+}
+
+// Handle Add to Cart
+if (isset($_GET['add'])) {
+    $id = $_GET['add'];
+    $_SESSION['cart'][$id]++;
+    header("Location: index.php"); // refresh to avoid duplicate adds
+    exit();
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+</head>
+
+<body>
+    <h2>Product List</h2>
+    <table border="1">
+        <thead>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Action</th>
+        </thead>
+        <tbody>
+            <?php while ($row = mysqli_fetch_assoc($result)) { ?>
+                <tr>
+                    <td><?php echo $row['id'] ?></td>
+                    <td><?php echo $row['name'] ?></td>
+                    <td><?php echo $row['price'] ?></td>
+                    <td><a href="index.php?add=<?php echo $row['id'] ?>">Add To Cart</a></td>
+                </tr>
+            <?php } ?>
+        </tbody>
+    </table>
+
+    <br>
+    <a href="cart.php"><button type="button">View Cart (<?php echo count($_SESSION['cart']); ?>)</button></a>
+</body>
+
+</html>
+
+
+
+
+cart.php
+<?php
+session_start();
+include "database.php";
+
+// Clear Cart
+if (isset($_POST['clearCart'])) {
+    $_SESSION['cart'] = [];
+    header("Location: cart.php");
+    exit();
+}
+
+// Fetch products in cart
+$cartItems = [];
+if (!empty($_SESSION['cart'])) {
+    $ids = implode(",", array_keys($_SESSION['cart']));
+    $sql = "SELECT * FROM product WHERE id IN ($ids)";
+    $cartItems = mysqli_query($conn, $sql);
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart</title>
+</head>
+
+<body>
+    <h2>Your Cart</h2>
+
+    <?php if (!empty($_SESSION['cart'])) { ?>
+        <table border="1">
+            <thead>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Price</th>
+            </thead>
+            <tbody>
+                <?php while ($row = mysqli_fetch_assoc($cartItems)) { ?>
+                    <tr>
+                        <td><?php echo $row['id'] ?></td>
+                        <td><?php echo $row['name'] ?></td>
+                        <td><?php echo $row['price'] ?></td>
+                    </tr>
+                <?php } ?>
+            </tbody>
+        </table>
+    <?php } else { ?>
+        <p>Your cart is empty.</p>
+    <?php } ?>
+
+    <br>
+    <a href="index.php"><button type="button">Back to Products</button></a>
+    <br><br>
+    <form method="post">
+        <button type="submit" name="clearCart">Clear Cart</button>
+    </form>
+</body>
+
+</html>

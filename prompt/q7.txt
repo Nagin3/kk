@@ -1,0 +1,156 @@
+your_question---------------------------------------------
+
+
+
+heyy gpt 
+mene jo tumhe upar question diyahai php ka uske liye mene niche jis structure me code likha hai uss tarah se simple code generate kar
+ke do. aur code ke niche yah bhi batao ki kis name ka db banana hai  table ka name kya rakhna hai and usme kitne columns kis name se add karne hai 
+
+
+
+database.php
+
+<?php
+
+$username = "root";
+$password = "";
+$server = "localhost";
+$database = "tanvi";
+
+$conn = mysqli_connect($server, $username, $password, $database);
+
+if (!$conn) {
+    die("Error :" + mysqli_connect_error());
+}
+?>
+
+
+
+
+
+
+index.php
+<?php
+session_start();
+if (!isset($_SESSION['username'])) {
+    echo "
+    <script>
+        alert('Please login first!');
+        window.location.href='login.php';
+    </script>";
+    exit;
+}
+
+// Initialize loginCount (only first login)
+if (isset($_SESSION['loginCount'])) {
+    $_SESSION['loginCount'] = 1;
+}
+
+// Each time dashboard loads → count refresh
+$_SESSION['refreshCount']++;
+
+// Reset counts
+if (isset($_POST['reset'])) {
+    $_SESSION['refreshCount'] = -1;
+    header("Location: index.php");
+    exit();
+}
+?>
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+</head>
+
+<body>
+    <h2>Hello, <?php echo htmlspecialchars($_SESSION['username']); ?>! 🎉</h2>
+
+    <p>🔑 Login Count: <?php echo $_SESSION['loginCount']; ?></p>
+    <p>🔄 Page Refresh Count: <?php echo $_SESSION['refreshCount']; ?></p>
+
+    <form method="POST">
+        <button type="submit" name="reset">Reset Counts</button>
+    </form>
+
+    <br>
+    <a href="logout.php">Logout</a>
+</body>
+
+</html>
+
+
+
+
+
+login.php
+<?php
+session_start();
+include 'database.php'; // connect to simple_login DB
+
+if (isset($_POST['login'])) {
+    $username = $_POST['username'];
+
+    $sql = "SELECT * FROM user WHERE username='$username'";
+    $result = mysqli_query($conn, $sql);
+
+    if (mysqli_num_rows($result) == 1) {
+        $_SESSION['username'] = $username;
+        $_SESSION['refreshCount'] = 0;
+        $_SESSION['loginCount'] = 0;
+        echo "
+        <script>
+            alert('Login Successful!');
+            window.location.href='index.php';
+        </script>";
+        exit;
+    } else {
+        echo "
+        <script>
+            alert('Username not found!');
+            window.location.href='login.php';
+        </script>";
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Login</title>
+</head>
+
+<body>
+    <h2>Login</h2>
+
+    <form method="POST" action="">
+        <label>Username:</label>
+        <input type="text" name="username" required><br><br>
+
+        <button type="submit" name="login">Login</button>
+    </form>
+</body>
+
+</html>
+
+
+
+
+
+
+logout.php
+<?php
+session_start();
+session_destroy();
+echo "
+<script>
+    alert('You have been logged out.');
+    window.location.href='login.php';
+</script>
+";
+?>
